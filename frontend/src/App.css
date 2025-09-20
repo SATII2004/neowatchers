@@ -40,3 +40,35 @@
 .read-the-docs {
   color: #888;
 }
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 30%;
+  max-width: 400px;
+  background-color: #242424;
+  color: white;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.main-content {
+  flex-grow: 1;
+}
+
+.asteroid-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.asteroid-list li {
+  padding: 0.75rem;
+  border-bottom: 1px solid #444;
+  cursor: pointer;
+}
+
+.asteroid-list li:hover {
+  background-color: #555;
+}
