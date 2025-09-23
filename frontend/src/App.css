@@ -1,63 +1,38 @@
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
-}
-
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-}
-.app-container {
-  display: flex;
+  width: 100vw;
   height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  color: white;
 }
 
-.sidebar {
-  width: 30%;
-  max-width: 400px;
-  background-color: #242424;
-  color: white;
+/* This is now an overlay instead of a fixed part of the layout */
+.sidebar-overlay {
+  position: fixed;
+  top: 80px; /* Position it below the navbar */
+  left: 20px;
+  width: 400px;
+  max-height: calc(100vh - 100px); /* Fill the height, leaving space for navbar and padding */
+  background-color: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(5px);
+  border: 1px solid #444;
+  border-radius: 8px;
+  z-index: 50;
   padding: 1rem;
   overflow-y: auto;
 }
 
-.main-content {
-  flex-grow: 1;
+.main-content-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* Ensure it's behind the UI overlays */
 }
 
+/* --- List & Panel Styles (mostly the same) --- */
 .asteroid-list ul {
   list-style: none;
   padding: 0;
@@ -67,8 +42,51 @@
   padding: 0.75rem;
   border-bottom: 1px solid #444;
   cursor: pointer;
+  border-radius: 4px;
+  margin-bottom: 5px;
 }
 
 .asteroid-list li:hover {
   background-color: #555;
+}
+
+.asteroid-list li.selected {
+  background-color: #007BFF;
+  color: white;
+}
+
+.error-message {
+  color: #ff4d4d;
+}
+
+.close-button {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.5rem;
+  background-color: #555;
+  color: white;
+  border: 1px solid #777;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.close-button:hover {
+  background-color: #777;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  top: 80px;
+  left: 20px;
+  width: 400px;
+  /* This calculation ensures it doesn't go off-screen */
+  max-height: calc(100vh - 100px); 
+  /* This adds a scrollbar ONLY when needed */
+  overflow-y: auto; 
+  
+  background-color: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(5px);
+  border: 1px solid #444;
+  border-radius: 8px;
+  z-index: 50;
+  padding: 1rem;
 }
