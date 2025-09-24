@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { Vector3 } from 'three';
 import ImpactExplosion from './ImpactExplosion';
 import Debris from './Debris';
-
+import { whooshSound, explosionSound } from '../sounds'; // <-- Import sounds
 
 const AnimatedAsteroid = ({ selectedAsteroidData, onImpact }) => {
   const meshRef = useRef();
@@ -19,7 +19,14 @@ const AnimatedAsteroid = ({ selectedAsteroidData, onImpact }) => {
   useEffect(() => {
     progressRef.current = 0;
     setHasImpacted(false);
-    if(meshRef.current) meshRef.current.position.copy(startPosition);
+    if (meshRef.current) {
+      meshRef.current.position.copy(startPosition);
+    }
+    
+    // Play the whoosh sound when the animation starts
+    whooshSound.currentTime = 0;
+    whooshSound.play();
+
   }, [selectedAsteroidData]);
 
   useFrame((state, delta) => {
@@ -27,24 +34,25 @@ const AnimatedAsteroid = ({ selectedAsteroidData, onImpact }) => {
       progressRef.current += delta * 0.2;
       meshRef.current.position.lerpVectors(startPosition, endPosition, progressRef.current);
     } else if (!hasImpacted) {
-      // When animation finishes, trigger the impact
+      // When animation finishes, trigger the impact and explosion sound
       setHasImpacted(true);
       onImpact(meshRef.current.position, meshRef.current.rotation);
+      explosionSound.currentTime = 0;
+      explosionSound.play();
     }
   });
   
-  // Render the explosion on impact, or the asteroid while flying
   return hasImpacted ? (
-  <>
-    <ImpactExplosion position={endPosition} />
-    <Debris position={endPosition} />
-  </>
-) : (
-  <mesh ref={meshRef} position={startPosition} scale={scale}>
-    <icosahedronGeometry args={[1, 1]} />
-    <meshBasicMaterial color="orangered" toneMapped={false} />
-  </mesh>
-);
+    <>
+      <ImpactExplosion position={endPosition} />
+      <Debris position={endPosition} />
+    </>
+  ) : (
+    <mesh ref={meshRef} position={startPosition} scale={scale}>
+      <icosahedronGeometry args={[1, 1]} />
+      <meshBasicMaterial color="orangered" toneMapped={false} />
+    </mesh>
+  );
 };
 
 export default AnimatedAsteroid;

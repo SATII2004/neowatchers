@@ -5,22 +5,7 @@
   padding: 0;
   background-color: #000;
   color: white;
-}
-
-/* This is now an overlay instead of a fixed part of the layout */
-.sidebar-overlay {
-  position: fixed;
-  top: 80px; /* Position it below the navbar */
-  left: 20px;
-  width: 400px;
-  max-height: calc(100vh - 100px); /* Fill the height, leaving space for navbar and padding */
-  background-color: rgba(20, 20, 20, 0.8);
-  backdrop-filter: blur(5px);
-  border: 1px solid #444;
-  border-radius: 8px;
-  z-index: 50;
-  padding: 1rem;
-  overflow-y: auto;
+  font-family: sans-serif;
 }
 
 .main-content-canvas {
@@ -29,10 +14,67 @@
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 1; /* Ensure it's behind the UI overlays */
+  z-index: 1;
 }
 
-/* --- List & Panel Styles (mostly the same) --- */
+.sidebar-overlay {
+  position: fixed;
+  top: 80px;
+  left: 20px;
+  width: 400px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  background-color: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(5px);
+  border: 1px solid #444;
+  border-radius: 8px;
+  z-index: 50;
+  padding: 1rem;
+}
+
+.date-picker-container {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.date-picker-container label {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.react-datepicker-wrapper input {
+  width: 100%;
+  padding: 0.5rem;
+  background-color: #333;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 4px;
+}
+
+.controls-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.controls-container select, .controls-container label {
+  font-size: 0.9rem;
+}
+
+.controls-container select {
+  background-color: #555;
+  color: white;
+  border: 1px solid #777;
+  border-radius: 4px;
+  padding: 0.25rem;
+}
+
 .asteroid-list ul {
   list-style: none;
   padding: 0;
@@ -44,6 +86,7 @@
   cursor: pointer;
   border-radius: 4px;
   margin-bottom: 5px;
+  transition: background-color 0.2s;
 }
 
 .asteroid-list li:hover {
@@ -57,9 +100,12 @@
 
 .error-message {
   color: #ff4d4d;
+  background-color: rgba(255, 0, 0, 0.1);
+  padding: 0.5rem;
+  border-radius: 4px;
 }
 
-.close-button {
+.close-button, .music-button {
   margin-top: 1rem;
   width: 100%;
   padding: 0.5rem;
@@ -68,25 +114,9 @@
   border: 1px solid #777;
   border-radius: 4px;
   cursor: pointer;
-}
-.close-button:hover {
-  background-color: #777;
+  transition: background-color 0.2s;
 }
 
-.sidebar-overlay {
-  position: fixed;
-  top: 80px;
-  left: 20px;
-  width: 400px;
-  /* This calculation ensures it doesn't go off-screen */
-  max-height: calc(100vh - 100px); 
-  /* This adds a scrollbar ONLY when needed */
-  overflow-y: auto; 
-  
-  background-color: rgba(20, 20, 20, 0.8);
-  backdrop-filter: blur(5px);
-  border: 1px solid #444;
-  border-radius: 8px;
-  z-index: 50;
-  padding: 1rem;
+.close-button:hover, .music-button:hover {
+  background-color: #777;
 }

@@ -1,14 +1,13 @@
 import React, { useRef } from 'react';
-import { useFrame, useLoader } from '@react-three/fiber';
-import { TextureLoader } from 'three';
+import { useFrame } from '@react-three/fiber';
 import { Decal, useTexture } from '@react-three/drei';
 import EarthDayMap from '../assets/earth-day-map.jpg';
-import ImpactDecalTexture from '../assets/impact-decal.png'; // <-- Import decal texture
+import ImpactDecalTexture from '../assets/impact-decal.png';
 
-const Earth = ({ impacts }) => { // <-- Accept impacts as a prop
+const Earth = ({ impacts }) => {
   const earthRef = useRef();
-  const colorMap = useLoader(TextureLoader, EarthDayMap);
-  const decalTexture = useTexture(ImpactDecalTexture); // <-- Load the decal texture
+  // Optimized: Load both textures with a single, efficient hook call
+  const [colorMap, decalTexture] = useTexture([EarthDayMap, ImpactDecalTexture]);
 
   useFrame(({ clock }) => {
     earthRef.current.rotation.y = clock.getElapsedTime() / 6;
@@ -17,19 +16,20 @@ const Earth = ({ impacts }) => { // <-- Accept impacts as a prop
   return (
     <mesh ref={earthRef}>
       <sphereGeometry args={[2, 32, 32]} />
-      <meshStandardMaterial map={colorMap} />
+      {/* UPDATED: Changed material to make the Earth brighter */}
+      <meshBasicMaterial map={colorMap} />
 
-      {/* Loop through the impacts and render a Decal for each one */}
+      {/* Loop through impacts and render a Decal for each one */}
       {impacts.map((impact, index) => (
         <Decal
           key={index}
           position={impact.position}
           rotation={impact.rotation}
           scale={0.3} // Size of the scorch mark
+          map={decalTexture} // Apply the decal texture directly here
         >
-          {/* A decal is a mesh that wraps around another mesh */}
-          <meshBasicMaterial 
-            map={decalTexture}
+          {/* This inner material just configures the decal's rendering properties */}
+          <meshBasicMaterial
             polygonOffset
             polygonOffsetFactor={-4}
             transparent
