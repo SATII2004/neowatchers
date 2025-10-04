@@ -1,89 +1,76 @@
 package com.neowatcher.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+// All database annotations (@Entity, @Id, @GeneratedValue) have been removed.
+public class Asteroid {
 
+    // The ID is now a String to match the ID from NASA's API.
+    private String id;
+    
+    private String name;
+    private double estimatedDiameterMeters;
+    private double relativeVelocityKmph;
+    private String closeApproachDate;
+    private String missDistanceKilometers;
+    private boolean isPotentiallyHazardous;
+    
+    public Asteroid() {
+    }
 
-@Entity
-public class Asteroid 
-{
-	
-	@Id
-	@GeneratedValue(strategy=GenerationType.AUTO)
-	private Long id;
-	
-	private String name;
-	private double estimatedDiameterMeters;
-	private double relativeVelocityKmph;
-	private String closeApproachDate;
-	private String missDistanceKilometers;
-	private boolean isPotentiallyHazardous;
-	
-	
-	public Asteroid()
-	{
-		
-	}
-	
-	public Long getId() {
-		return id;
-	}
-	
-	public void setId(Long id)
-	{
-		this.id=id;
-	}
-	
-	 public String getName() {
-	        return name;
-	    }
+    // --- Getters and Setters for all fields ---
 
-	    public void setName(String name) {
-	        this.name = name;
-	    }
+    public String getId() {
+        return id;
+    }
 
-	    public double getEstimatedDiameterMeters() {
-	        return estimatedDiameterMeters;
-	    }
+    public void setId(String id) {
+        this.id = id;
+    }
 
-	    public void setEstimatedDiameterMeters(double estimatedDiameterMeters) {
-	        this.estimatedDiameterMeters = estimatedDiameterMeters;
-	    }
+    public String getName() {
+        return name;
+    }
 
-	    public double getRelativeVelocityKmph() {
-	        return relativeVelocityKmph;
-	    }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-	    public void setRelativeVelocityKmph(double relativeVelocityKmph) {
-	        this.relativeVelocityKmph = relativeVelocityKmph;
-	    }
+    public double getEstimatedDiameterMeters() {
+        return estimatedDiameterMeters;
+    }
 
-	    public String getCloseApproachDate() {
-	        return closeApproachDate;
-	    }
+    public void setEstimatedDiameterMeters(double estimatedDiameterMeters) {
+        this.estimatedDiameterMeters = estimatedDiameterMeters;
+    }
 
-	    public void setCloseApproachDate(String closeApproachDate) {
-	        this.closeApproachDate = closeApproachDate;
-	    }
+    public double getRelativeVelocityKmph() {
+        return relativeVelocityKmph;
+    }
 
-	    public String getMissDistanceKilometers() {
-	        return missDistanceKilometers;
-	    }
+    public void setRelativeVelocityKmph(double relativeVelocityKmph) {
+        this.relativeVelocityKmph = relativeVelocityKmph;
+    }
 
-	    public void setMissDistanceKilometers(String missDistanceKilometers) {
-	        this.missDistanceKilometers = missDistanceKilometers;
-	    }
+    public String getCloseApproachDate() {
+        return closeApproachDate;
+    }
 
-	    public boolean isPotentiallyHazardous() {
-	        return isPotentiallyHazardous;
-	    }
+    public void setCloseApproachDate(String closeApproachDate) {
+        this.closeApproachDate = closeApproachDate;
+    }
 
-	    public void setPotentiallyHazardous(boolean isPotentiallyHazardous) {
-	        this.isPotentiallyHazardous = isPotentiallyHazardous;
-	    }
-	
-	
+    public String getMissDistanceKilometers() {
+        return missDistanceKilometers;
+    }
 
+    public void setMissDistanceKilometers(String missDistanceKilometers) {
+        this.missDistanceKilometers = missDistanceKilometers;
+    }
+
+    public boolean isPotentiallyHazardous() {
+        return isPotentiallyHazardous;
+    }
+
+    public void setPotentiallyHazardous(boolean isPotentiallyHazardous) {
+        this.isPotentiallyHazardous = isPotentiallyHazardous;
+    }
 }
