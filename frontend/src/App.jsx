@@ -6,17 +6,18 @@ import Navbar from './components/Navbar';
 import AsteroidList from './components/AsteroidList';
 import SpaceScene from './components/SpaceScene';
 import InfoPanel from './components/InfoPanel';
-import AuthPage from './components/AuthPage'; // <--- New Import
+import AuthPage from './components/AuthPage';
 import './App.css';
 import 'react-datepicker/dist/react-datepicker.css';
 
 Modal.setAppElement('#root');
 
+// --- API CONFIGURATION ---
+// Changed from localhost to your live Render URL
+const BACKEND_URL = "https://neowatcher-backend.onrender.com";
+
 function App() {
-  // --- AUTHENTICATION STATE ---
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  
-  // --- EXISTING DASHBOARD STATE ---
   const [asteroids, setAsteroids] = useState([]);
   const [selectedAsteroid, setSelectedAsteroid] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -28,22 +29,22 @@ function App() {
   const [showHazardousOnly, setShowHazardousOnly] = useState(false);
   const [musicStarted, setMusicStarted] = useState(false);
 
-  // --- FETCH DATA (Only runs when authenticated) ---
+  // --- FETCH DATA ---
   useEffect(() => {
     if (!isAuthenticated) return;
 
     setIsLoading(true);
+    setError(null); // Clear previous errors
     const formattedDate = queryDate.toISOString().split('T')[0];
     
-    // Using your backend port 8070
-    axios.get(`http://localhost:8070/api/asteroids?date=${formattedDate}`)
+    axios.get(`${BACKEND_URL}/api/asteroids?date=${formattedDate}`)
       .then(response => {
         setAsteroids(response.data);
         setIsLoading(false);
       })
-      .catch(error => {
-        console.error("Error fetching asteroid list:", error);
-        setError("Network Error: Ensure backend is running on port 8070.");
+      .catch(err => {
+        console.error("Fetch Error:", err);
+        setError("Establishing satellite link... (Backend may be waking up)");
         setIsLoading(false);
       });
   }, [queryDate, isAuthenticated]);
@@ -66,13 +67,13 @@ function App() {
     setIsModalOpen(true);
     setSelectedAsteroid(null);
 
-    axios.get(`http://localhost:8070/api/asteroids/${asteroid.id}`)
+    axios.get(`${BACKEND_URL}/api/asteroids/${asteroid.id}`)
       .then(response => {
         setSelectedAsteroid(response.data);
         setIsDetailsLoading(false);
       })
-      .catch(error => {
-        console.error("Error fetching asteroid details:", error);
+      .catch(err => {
+        console.error("Details Fetch Error:", err);
         setIsDetailsLoading(false);
       });
   };
@@ -81,23 +82,21 @@ function App() {
     const ambientSound = new Audio('/ambient.mp3');
     ambientSound.loop = true;
     ambientSound.volume = 0.3;
-    ambientSound.play();
+    ambientSound.play().catch(e => console.log("Audio play blocked by browser."));
     setMusicStarted(true);
   };
 
   const handleLogout = () => {
     setIsAuthenticated(false);
     setSelectedAsteroid(null);
+    setAsteroids([]);
   };
 
   // --- CONDITIONAL RENDERING ---
-  
-  // 1. Show AuthPage if not logged in
   if (!isAuthenticated) {
     return <AuthPage onLoginSuccess={() => setIsAuthenticated(true)} />;
   }
 
-  // 2. Show Main Dashboard if logged in
   return (
     <>
       <Navbar />
